@@ -154,41 +154,12 @@ h2 { margin: 0; font: 600 16px var(--display); }
   </nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="quotes.js"></script>
 
 <script>
 (function () {
-  // ---------- Data ----------
-  const PEOPLE = {
-    mandela: { name: 'Nelson Mandela', years: '1918–2013', living: false, field: 'Leaders', role: 'Statesman', bio: 'Anti-apartheid leader who became South Africa’s first democratically elected president.' },
-    einstein: { name: 'Albert Einstein', years: '1879–1955', living: false, field: 'Scientists', role: 'Physicist', bio: 'Theoretical physicist best known for the theory of relativity.' },
-    curie: { name: 'Marie Curie', years: '1867–1934', living: false, field: 'Scientists', role: 'Physicist and chemist', bio: 'Pioneer of research on radioactivity and the first person to win Nobel Prizes in two sciences.' },
-    kahlo: { name: 'Frida Kahlo', years: '1907–1954', living: false, field: 'Artists', role: 'Painter', bio: 'Mexican painter known for vivid self-portraits and work rooted in Mexican culture.' },
-    angelou: { name: 'Maya Angelou', years: '1928–2014', living: false, field: 'Writers', role: 'Poet and memoirist', bio: 'American poet, memoirist and civil rights activist, best known for I Know Why the Caged Bird Sings.' },
-    malala: { name: 'Malala Yousafzai', years: 'b. 1997', living: true, field: 'Activists', role: 'Education activist', bio: 'Pakistani campaigner for girls’ education and the youngest Nobel Peace Prize laureate.' },
-    mobama: { name: 'Michelle Obama', years: 'b. 1964', living: true, field: 'Leaders', role: 'Author, former First Lady', bio: 'Lawyer, author of Becoming, and First Lady of the United States from 2009 to 2017.' },
-    bobama: { name: 'Barack Obama', years: 'b. 1961', living: true, field: 'Leaders', role: 'Former US President', bio: 'The 44th President of the United States, in office from 2009 to 2017.' },
-    dolly: { name: 'Dolly Parton', years: 'b. 1946', living: true, field: 'Artists', role: 'Singer-songwriter', bio: 'Country music singer-songwriter, actor and founder of the Imagination Library.' },
-    greta: { name: 'Greta Thunberg', years: 'b. 2003', living: true, field: 'Activists', role: 'Climate activist', bio: 'Swedish climate activist who started the school strike for climate in 2018.' }
-  };
-  const QUOTES = [
-    { id: 'q1', p: 'mandela', t: 'It always seems impossible until it’s done.', v: false, s: 'Widely attributed. No confirmed original speech or text.', topics: ['Courage', 'Resilience'] },
-    { id: 'q2', p: 'mandela', t: 'Education is the most powerful weapon which you can use to change the world.', v: true, s: 'Speech at the launch of the Mindset Network, Johannesburg, 2003', topics: ['Change', 'Leadership'] },
-    { id: 'q3', p: 'einstein', t: 'Imagination is more important than knowledge.', v: true, s: 'Interview in The Saturday Evening Post, 1929', topics: ['Science', 'Art'] },
-    { id: 'q4', p: 'einstein', t: 'Life is like riding a bicycle. To keep your balance you must keep moving.', v: true, s: 'Letter to his son Eduard, 1930', topics: ['Resilience'] },
-    { id: 'q5', p: 'curie', t: 'Nothing in life is to be feared, it is only to be understood.', v: false, s: 'Widely attributed. Original source not confirmed.', topics: ['Science', 'Courage'] },
-    { id: 'q6', p: 'kahlo', t: 'Feet, what do I need you for when I have wings to fly?', v: true, s: 'Her personal diary, 1953', topics: ['Art', 'Resilience'] },
-    { id: 'q7', p: 'angelou', t: 'There is no greater agony than bearing an untold story inside you.', v: true, s: 'I Know Why the Caged Bird Sings, 1969', topics: ['Art', 'Courage'] },
-    { id: 'q8', p: 'angelou', t: 'If you don’t like something, change it. If you can’t change it, change your attitude.', v: true, s: 'Wouldn’t Take Nothing for My Journey Now, 1993', topics: ['Change', 'Resilience'] },
-    { id: 'q9', p: 'angelou', t: 'We delight in the beauty of the butterfly, but rarely admit the changes it has gone through to achieve that beauty.', v: false, s: 'Widely attributed. Original source not confirmed.', topics: ['Change'] },
-    { id: 'q10', p: 'malala', t: 'One child, one teacher, one book, one pen can change the world.', v: true, s: 'Speech to the UN Youth Assembly, 2013', topics: ['Change', 'Courage'] },
-    { id: 'q11', p: 'malala', t: 'We realize the importance of our voices only when we are silenced.', v: true, s: 'Speech to the UN Youth Assembly, 2013', topics: ['Courage', 'Leadership'] },
-    { id: 'q12', p: 'mobama', t: 'When they go low, we go high.', v: true, s: 'Democratic National Convention speech, 2016', topics: ['Leadership', 'Courage'] },
-    { id: 'q13', p: 'bobama', t: 'Change will not come if we wait for some other person or some other time. We are the ones we’ve been waiting for.', v: true, s: 'Super Tuesday speech, Chicago, 2008', topics: ['Change', 'Leadership'] },
-    { id: 'q14', p: 'dolly', t: 'If you want the rainbow, you gotta put up with the rain.', v: false, s: 'Widely attributed. Original interview not confirmed.', topics: ['Resilience'] },
-    { id: 'q15', p: 'greta', t: 'You are never too small to make a difference.', v: true, s: 'Speech at the COP24 climate conference, Katowice, 2018', topics: ['Change', 'Courage'] }
-  ];
-  const TOPICS = ['Courage', 'Change', 'Leadership', 'Resilience', 'Science', 'Art'];
-  const FIELDS = ['All fields', 'Leaders', 'Scientists', 'Artists', 'Writers', 'Activists'];
+  // ---------- Data (lives in quotes.js) ----------
+  const { PEOPLE, QUOTES, TOPICS, FIELDS } = window.ECHOES_DATA;
   const byId = Object.fromEntries(QUOTES.map((q) => [q.id, q]));
 
   // ---------- State (kept on this phone only) ----------
